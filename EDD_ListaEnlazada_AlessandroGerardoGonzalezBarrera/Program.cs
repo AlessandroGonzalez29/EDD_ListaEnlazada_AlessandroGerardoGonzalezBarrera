@@ -169,18 +169,59 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
                             else
                             {
                                 Console.WriteLine($"Aparicones : {posiciones.Cantidad}");
-                                Console.WriteLine("Posiciones :" + posiciones.ToString(100));
+                                Console.WriteLine("Posiciones :" + posiciones.ToString());
                             }
+                            MostrarTiempo(tiempo1, tiempo2);
+                            break;
+                        }
+                    case "12":
+                        {
+                            if (lista.EstaVacia) { Console.WriteLine("La lista esta vacia."); break; }
+                            Console.WriteLine("Antes: \n  " + lista.ToString());
+
+                            var tiempo1 = DateTime.Now;
+                            lista.OrdenamientoBurbuja();
+                            var tiempo2 = DateTime.Now;
+
+                            Console.WriteLine("\nDespues: \n" + lista.ToString());
+                            MostrarTiempo(tiempo1, tiempo2);
+                            break;
+                        }
+                    case "13":
+                        {
+                            if (lista.EstaVacia) { Console.WriteLine("La lista esta vacia."); break; }
+                            Console.WriteLine("Antes:  \n " + lista.ToString());
+
+                            var tiempo1 = DateTime.Now;
+                            lista.OrdenamientoSeleccion();
+                            var tiempo2 = DateTime.Now;
+
+                            Console.WriteLine("\nDespues: \n" + lista.ToString());
+                            MostrarTiempo(tiempo1, tiempo2);
+                            break;
+                        }
+                    case "14":
+                        {
+                            if (lista.EstaVacia) { Console.WriteLine("La lista esta vacia."); break; }
+                            Console.WriteLine("Antes: \n  " + lista.ToString());
+
+                            var tiempo1 = DateTime.Now;
+                            lista.OrdenamientoInsercion();
+                            var tiempo2 = DateTime.Now;
+
+                            Console.WriteLine("\nDespues: \n " + lista.ToString());
                             MostrarTiempo(tiempo1, tiempo2);
                             break;
                         }
 
 
-                    case "12": Console.WriteLine("Ordenamiento burbuja"); break;
-                    case "13": Console.WriteLine("Ordenamineto selcción"); break;
-                    case "14": Console.WriteLine("Ordenamiento Insercion"); break;
+
+
+
+
+
                     case "15": Console.WriteLine("Saliendo...."); break;
-                    default: Console.WriteLine("Opción inválida."); break;
+                    default: Console.WriteLine("Opcion invalida."); break;
                 }
 
                 if (opcion != "15")
