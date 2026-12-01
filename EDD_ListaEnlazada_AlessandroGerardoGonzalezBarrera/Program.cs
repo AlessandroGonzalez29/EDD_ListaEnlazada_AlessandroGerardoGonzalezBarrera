@@ -1,4 +1,4 @@
-﻿using EDD_ListaEnlazada_AimarOrtegaRamirez;
+﻿using EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera;
 using System;
 using System.Text;
 
@@ -16,7 +16,7 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
             do
             {
                 MostrarMenu();
-                Console.Write("\nIngrese una opción: ");
+                Console.Write("\nIngrese una opcion: ");
                 opcion = Console.ReadLine();
                 Console.WriteLine();
 
@@ -26,44 +26,44 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
                         {
                             int valor = LeerEntero("Valor a agregar: ");
                             lista.Agregar(valor);
-                            Console.WriteLine("Agregado.");
+                            Console.WriteLine("Agregado");
                             break;
                         }
                     case "2":
                         {
-                            int posicion = LeerEntero($"Posición (0 a {lista.Cantidad}): ");
+                            int posicion = LeerEntero($"Posicion (0 a {lista.Cantidad}): ");
                             int valor = LeerEntero("Valor: ");
                             if (lista.Insertar(posicion, valor))
-                                Console.WriteLine("Insertado.");
+                                Console.WriteLine("Insertado");
                             else
-                                Console.WriteLine("Posición inválida.");
+                                Console.WriteLine("Posicion invalida");
                             break;
                         }
                     case "3":
                         {
                             if (lista.EstaVacia)
                             {
-                                Console.WriteLine("La lista está vacía.");
+                                Console.WriteLine("La lista esta vacia");
                                 break;
                             }
                             bool eliminado;
 
-                            eliminado = lista.Eliminar(LeerEntero($"Posición (0 a {lista.Cantidad - 1}): "));
+                            eliminado = lista.Eliminar(LeerEntero($"Posicion (0 a {lista.Cantidad - 1}): "));
 
                             if (eliminado)
-                                Console.WriteLine("Eliminado.");
+                                Console.WriteLine("Eliminado");
                             else
-                                Console.WriteLine("No se encontró o la posición es inválida.");
+                                Console.WriteLine("No se encontro o la posición es invalida.");
                             break;
                         }
                     case "4":
                         {
-                            int posicion = LeerEntero($"Posición (0 a {lista.Cantidad - 1}): ");
+                            int posicion = LeerEntero($"Posicion (0 a {lista.Cantidad - 1}): ");
                             int valor = LeerEntero("Nuevo valor: ");
                             if (lista.Cambiar(posicion, valor))
                                 Console.WriteLine("Cambiado.");
                             else
-                                Console.WriteLine("Posición inválida.");
+                                Console.WriteLine("Posicion invalida ");
                             break;
                         }
                     case "5":
@@ -72,23 +72,48 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
                             if (lista.Cantidad <= 100)
                                 Console.WriteLine(lista.ToString());
                             else
-                                Console.WriteLine(lista.ToString(100)); 
+                                Console.WriteLine(lista.ToString()); 
                             break;
                         }
                     case "6":
                         {
-                            int cantidad = LeerEntero("¿Cuántos números? ");
-                            int minimo = LeerEntero("Valor mínimo: ");
-                            int maximo = LeerEntero("Valor máximo: ");
+                            int cantidad = LeerEntero("Introduce la cantidad de numeros ");
+                            int minimo = LeerEntero("Valor minimo: ");
+                            int maximo = LeerEntero("Valor maximo: ");
                             while (maximo < minimo)
-                                maximo = LeerEntero("El máximo debe ser mayor o igual al mínimo: ");
+                                maximo = LeerEntero("El maximo debe ser mayor o igual al minimo: ");
 
                             lista.Llenar(cantidad, minimo, maximo, SEMILLA);
-                            Console.WriteLine($"Lista llenada con {lista.Cantidad} números.");
+                            Console.WriteLine($"Lista llenada con {lista.Cantidad} numeros");
                             break;
                         }
-                    case "7": Console.WriteLine("Obtener pares"); break;
-                    case "8": Console.WriteLine("Obtener primos"); break;
+                    case "7":
+                        {
+                            var tiempo1 = DateTime.Now;
+                          MiListaEnlazada pares= new MiListaEnlazada();
+                            pares = lista.ObtenerPares();
+
+                            Console.WriteLine(pares.ToString());
+                            Console.WriteLine($"pares encontrados {pares.Cantidad}");
+                            var tiempo2 = DateTime.Now;
+
+                            MostrarTiempo( tiempo1, tiempo2);
+                            break;
+                                                        
+                                                                                                               
+                        }
+                    case "8":
+                        {
+                            var tiempo1 = DateTime.Now;
+                            MiListaEnlazada primos = new MiListaEnlazada();
+                            primos = lista.ObtenerPrimos();
+
+                            Console.WriteLine(primos.ToString());
+                            Console.WriteLine($"Primos encontrados {primos.Cantidad}");
+                            var tiempo2 = DateTime.Now;
+                            MostrarTiempo(tiempo1, tiempo2);
+                            break;
+                        }
                     case "9": Console.WriteLine("Busqueda Secuencial"); break;
                     case "10": Console.WriteLine("Busqueda mejorada "); break;
                     case "11": Console.WriteLine("Buscar todos"); break;
@@ -104,6 +129,7 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
                     Console.WriteLine("\nPresione una tecla para continuar...");
                     Console.ReadKey();
                     Console.Clear();
+                    opcion = null;
                 }
             } while (opcion != "15");
         }
@@ -114,9 +140,19 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
             Console.Write(mensaje);
             while (!int.TryParse(Console.ReadLine(), out numero))
             {
-                Console.Write("Valor inválido. " + mensaje);
+                Console.Write("Valor invalido " + mensaje);
             }
             return numero;
+        }
+        static void MostrarTiempo(DateTime tiempo1, DateTime tiempo2)
+        {
+         var diferencia = tiempo2 - tiempo1;
+            Console.WriteLine("\nTiempo de ejecucion");
+            Console.WriteLine($"Minutos : {diferencia.Minutes}");
+            Console.Write($"Segundos : {diferencia.Seconds}");
+            Console.WriteLine($"Milisegundos : {diferencia.Milliseconds}");
+            Console.WriteLine($"nanosegundos : {diferencia.Nanoseconds}");
+
         }
 
         static void MostrarMenu()

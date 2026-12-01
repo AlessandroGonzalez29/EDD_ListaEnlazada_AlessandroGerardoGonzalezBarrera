@@ -1,14 +1,17 @@
-﻿using System;
+﻿using EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera;
+using System;
 using System.Text;
 
-namespace EDD_ListaEnlazada_AimarOrtegaRamirez
+
+namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
 {
     public class MiListaEnlazada
     {
         //Atributos 
-        private Nodo? _inicio;      
-        private Nodo? _fin;         
-        private int _cantidad;    
+        private Nodo? _inicio;
+        private Nodo? _fin; 
+
+        private int _cantidad;
 
         //Constructor
         public MiListaEnlazada()
@@ -35,7 +38,7 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             Nodo actual = _inicio!;
             for (int i = 0; i < posicion; i++)
             {
-                actual = actual.Siguiente!;  
+                actual = actual.Siguiente!;
             }
             return actual;
         }
@@ -63,7 +66,7 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             if (posicion < 0 || posicion > _cantidad)
                 return false;
 
-            if (posicion == _cantidad)  
+            if (posicion == _cantidad)
             {
                 Agregar(valor);
                 return true;
@@ -71,16 +74,16 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
 
             Nodo nuevo = new Nodo(valor);
 
-            if (posicion == 0)          
+            if (posicion == 0)
             {
                 nuevo.Siguiente = _inicio;
                 _inicio = nuevo;
             }
-            else                    
+            else
             {
                 Nodo anterior = ObtenerNodo(posicion - 1);
-                nuevo.Siguiente = anterior.Siguiente;  
-                anterior.Siguiente = nuevo;            
+                nuevo.Siguiente = anterior.Siguiente;
+                anterior.Siguiente = nuevo;
             }
             _cantidad++;
             return true;
@@ -92,18 +95,18 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             if (posicion < 0 || posicion >= _cantidad)
                 return false;
 
-            if (posicion == 0)                  
+            if (posicion == 0)
             {
-                _inicio = _inicio!.Siguiente;     
-                if (_inicio == null)              
+                _inicio = _inicio!.Siguiente;
+                if (_inicio == null)
                     _fin = null;
             }
             else
             {
                 Nodo anterior = ObtenerNodo(posicion - 1);
                 Nodo eliminado = anterior.Siguiente!;
-                anterior.Siguiente = eliminado.Siguiente;  
-                if (eliminado == _fin)                   
+                anterior.Siguiente = eliminado.Siguiente;
+                if (eliminado == _fin)
                     _fin = anterior;
             }
             _cantidad--;
@@ -111,7 +114,7 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         }
         // 4. cambiar 
 
-        public bool Cambiar (int posicion, int valor)
+        public bool Cambiar(int posicion, int valor)
         {
             if (posicion < 0 | posicion >= _cantidad)
                 return false;
@@ -136,8 +139,8 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         }
         public void Vaciar()
         {
-            _inicio=null;   
-            _fin=null;
+            _inicio = null;
+            _fin = null;
             _cantidad = 0;
 
         }
@@ -164,17 +167,70 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
                     texto.Append(" > ");
                 actual = actual.Siguiente;
                 mostrados++;
-            } 
+            }
             if (actual != null)
 
                 texto.Append("...(" + (_cantidad - mostrados) + "más)");
 
 
             return texto.ToString();
-        
+
         }
+        // 7. Es par 
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+
+        }
+        // 8. Es primo 
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+                return false;
+            int limite = (int)Math.Sqrt(numero);
+
+
+            for (int i = 2; i <= Math.Sqrt(numero); i++)
+            {
+                if (numero % i == 0)
+                    return false;
+
+            }
+            return true;
 
 
 
+        }
+        // 9. Obtener pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+
+
+            }
+            return pares;
+
+        }
+        // 10. Obtener primos 
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+
+
+            }
+            return primos;
+        }
     }
 }

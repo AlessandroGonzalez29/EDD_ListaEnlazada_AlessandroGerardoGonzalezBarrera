@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Text;
 
-namespace EDD_ListaEnlazada_AimarOrtegaRamirez
+namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
 {
     public class Nodo
     {
