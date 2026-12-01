@@ -114,9 +114,68 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
                             MostrarTiempo(tiempo1, tiempo2);
                             break;
                         }
-                    case "9": Console.WriteLine("Busqueda Secuencial"); break;
-                    case "10": Console.WriteLine("Busqueda mejorada "); break;
-                    case "11": Console.WriteLine("Buscar todos"); break;
+                    case "9":
+                        {
+                            int valor = LeerEntero("Valor a buscar :");
+                            var tiempo1 = DateTime.Now;
+                            int posicion = lista.BusquedaSecuencial(valor);
+                            var tiempo2 = DateTime.Now;
+
+                            if (posicion !=-1)
+                            
+                                Console.WriteLine($"Encontrado en la posicion {posicion}");
+                                else
+                                    Console.WriteLine("No encontrado");
+                                MostrarTiempo(tiempo1,tiempo2);
+
+                            
+                        break;
+
+
+                        }
+
+
+                    case "10":
+                        {
+                            int valor = LeerEntero("Valor a buscar");
+                            int comparaciones;
+                            var tiempo1 = DateTime.Now;
+                            int posicion = lista.BusqeudaSecuencialMjeorada(valor, out comparaciones);
+                            var tiempo2 = DateTime.Now;
+
+                            if (posicion != -1)
+                                Console.WriteLine($"Encontrado en la posicion {posicion}");
+                            else
+                                Console.WriteLine("No encontrado");
+                            Console.WriteLine($"Comparaciones realizada {comparaciones}");
+                            MostrarTiempo(tiempo1,tiempo2 );
+                            break;
+
+                         
+
+                        }
+                                            
+                        
+                    case "11":
+                        {
+
+                            int valor = LeerEntero("Valor a buscar: ");
+                            var tiempo1 = DateTime.Now;
+                            MiListaEnlazada posiciones = lista.BuscarTodos(valor);
+                            var tiempo2 = DateTime.Now;
+
+                            if (posiciones.EstaVacia)
+                                Console.WriteLine("No encontrado");
+                            else
+                            {
+                                Console.WriteLine($"Aparicones : {posiciones.Cantidad}");
+                                Console.WriteLine("Posiciones :" + posiciones.ToString(100));
+                            }
+                            MostrarTiempo(tiempo1, tiempo2);
+                            break;
+                        }
+
+
                     case "12": Console.WriteLine("Ordenamiento burbuja"); break;
                     case "13": Console.WriteLine("Ordenamineto selcción"); break;
                     case "14": Console.WriteLine("Ordenamiento Insercion"); break;

@@ -1,5 +1,6 @@
 ﻿using EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera;
 using System;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 
@@ -9,7 +10,7 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
     {
         //Atributos 
         private Nodo? _inicio;
-        private Nodo? _fin; 
+        private Nodo? _fin;
 
         private int _cantidad;
 
@@ -232,5 +233,56 @@ namespace EDD_ListaEnlazada_Alessandro_Gerardo_Gonzalez_Barrera
             }
             return primos;
         }
+        // 11. Busqueda secuencial
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                
+                    return posicion;
+                    actual = actual.Siguiente;
+                    posicion++;
+
+                
+            }
+            return -1;
+        }
+        //12. Busqueda secuencial mejorada 
+        public int BusqeudaSecuencialMjeorada(int valor, out int comparaciones)
+        {
+            comparaciones = 0; 
+            Nodo ? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                    return posicion;
+                actual = actual.Siguiente;
+                posicion++;
+
+
+            }
+            return -1;
+        }
+        // 13. Buscar todos 
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+                Nodo? actual= _inicio;
+            int posicion = 0;
+            while (actual != null){
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return posiciones;
+        }
     }
-}
+
+
+        }
